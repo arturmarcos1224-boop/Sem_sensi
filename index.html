@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFH4X Panel</title>
+    <style>
+        :root {
+            --primary: #00ff41;
+            --bg: #0a0a0a;
+            --card: #151515;
+            --text: #ffffff;
+        }
+
+        body {
+            background-color: #000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #panel {
+            background-color: var(--card);
+            width: 320px;
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 24px;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .close-btn {
+            background: #ff4b4b;
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 15px;
+        }
+
+        label {
+            color: var(--text);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* Sliders */
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Aim Botões */
+        .aim-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .aim-btn {
+            flex: 1;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .aim-btn.active {
+            background: var(--primary);
+            color: black;
+            font-weight: bold;
+            border-color: var(--primary);
+        }
+
+        /* Injetar */
+        #injectBtn {
+            width: 100%;
+            background-color: var(--primary);
+            color: black;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        #injectBtn:disabled {
+            background-color: #333;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        /* Botão flutuante para reexibir */
+        #showPanel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 0 15px var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="panel">
+        <div class="header">
+            <h1>FFH4X</h1>
+            <button class="close-btn" onclick="togglePanel()">X</button>
+        </div>
+
+        <div class="section">
+            <label>Sensibilidade Aimbot</label>
+            <input type="range" min="0" max="100" value="50" oninput="resetInject()">
+        </div>
+
+        <div class="section">
+            <label>Distância ESP</label>
+            <input type="range" min="0" max="500" value="200" oninput="resetInject()">
+        </div>
+
+        <div class="section">
+            <label>Alvo do Aim</label>
+            <div class="aim-container">
+                <button class="aim-btn" onclick="setAim('Cabeça', this)">Cabeça</button>
+                <button class="aim-btn" onclick="setAim('Pescoço', this)">Pescoço</button>
+                <button class="aim-btn" onclick="setAim('Peito', this)">Peito</button>
+            </div>
+        </div>
+
+        <button id="injectBtn" onclick="startInjection()">Injetar</button>
+    </div>
+
+    <div id="showPanel" onclick="togglePanel()">📂</div>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('panel');
+            const showBtn = document.getElementById('showPanel');
+            
+            if (panel.style.display === 'none') {
+                panel.style.display = 'block';
+                showBtn.style.display = 'none';
+            } else {
+                panel.style.display = 'none';
+                showBtn.style.display = 'block';
+            }
+        }
+
+        function setAim(part, btn) {
+            // Remove active de todos
+            document.querySelectorAll('.aim-btn').forEach(b => b.classList.remove('active'));
+            // Adiciona no clicado
+            btn.classList.add('active');
+            resetInject();
+        }
+
+        function resetInject() {
+            const btn = document.getElementById('injectBtn');
+            btn.innerHTML = "Injetar";
+            btn.disabled = false;
+            btn.style.backgroundColor = "#00ff41";
+        }
+
+        function startInjection() {
+            const btn = document.getElementById('injectBtn');
+            btn.disabled = true;
+            btn.innerHTML = "Injetando...";
+            btn.style.backgroundColor = "#ffaa00";
+
+            setTimeout(() => {
+                btn.innerHTML = "Injetado com Sucesso!";
+                btn.style.backgroundColor = "#2ecc71";
+                btn.style.color = "white";
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
+
